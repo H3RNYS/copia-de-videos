@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MoneyPrinterTurbo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="0.55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <rect x="14" y="14" width="36" height="9" rx="3" fill="#0b1020" opacity=".82"/>
+  <rect x="18" y="26" width="28" height="24" rx="5" fill="#0b1020" opacity=".82"/>
+  <path d="M28.5 33.2v10.2a1.7 1.7 0 0 0 2.6 1.4l8.2-5.1a1.7 1.7 0 0 0 0-2.9l-8.2-5.1a1.7 1.7 0 0 0-2.6 1.4Z" fill="#fff"/>
+  <circle cx="47" cy="47" r="5" fill="#22d3ee"/>
+  <path d="m44.8 47 1.6 1.6 2.8-3" fill="none" stroke="#07101f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

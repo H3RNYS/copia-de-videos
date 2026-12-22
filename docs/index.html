@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="Interfaz web para crear vídeos cortos con IA usando tu propio backend MoneyPrinterTurbo. Sin límites de la aplicación: tú controlas el backend y las claves.">
+  <title>MoneyPrinterTurbo · Estudio de vídeo con IA</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="44" height="44">
+        <div class="brand-text">
+          <h1>MoneyPrinterTurbo <span class="brand-tag">GitHub Pages</span></h1>
+          <p>Estudio de vídeo corto con IA · conectado a tu propio backend</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="connBadge" class="conn-badge conn-unconfigured" role="status" aria-live="polite">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="connBadgeText">Sin backend</span>
+        </span>
+        <button id="openSettingsBtn" class="btn btn-ghost" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+          <span>Conexión</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="column main-column">
+      <section id="backendNotice" class="card notice-card" aria-live="polite">
+        <div class="notice-icon" aria-hidden="true">
+          <svg class="icon icon-lg"><use href="#i-link"></use></svg>
+        </div>
+        <div class="notice-body">
+          <h2 id="noticeTitle">Conecta tu backend MoneyPrinterTurbo</h2>
+          <p id="noticeText">GitHub Pages solo aloja esta interfaz. La generación de vídeo ocurre en tu backend MoneyPrinterTurbo (local, Docker o en la nube). Al ser tuyo, no tiene límites de uso impuestos por esta app.</p>
+          <div id="noticeQuickConnect" class="quick-connect">
+            <input id="quickBaseUrl" type="url" inputmode="url" placeholder="https://mi-backend.ejemplo.com o http://127.0.0.1:8080" autocomplete="off" spellcheck="false" aria-label="URL del backend">
+            <button id="quickConnectBtn" class="btn btn-primary btn-sm" type="button">Conectar</button>
+          </div>
+          <div class="notice-actions">
+            <button id="noticeSettingsBtn" class="btn btn-primary btn-sm hidden" type="button">Abrir conexión</button>
+            <button id="retryConnBtn" class="btn btn-ghost btn-sm hidden" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+              <span>Reintentar</span>
+            </button>
+            <button id="openGuideBtn" class="btn btn-ghost btn-sm" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>¿Cómo levanto el backend?</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <form id="videoForm" class="card form-card" novalidate>
+        <div class="card-head">
+          <div>
+            <h2>Crear vídeo con IA</h2>
+            <p class="card-subtitle">Escribe un tema o un guion. El backend pone la voz, el material, los subtítulos y la música.</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">
+            <span class="step-num">1</span>
+            <h3>Tema y guion</h3>
+          </div>
+
+          <div class="field">
+            <label for="video_subject">Tema del vídeo <span class="req">*</span></label>
+            <input id="video_subject" name="video_subject" type="text" maxlength="500" placeholder="Ej.: Cómo la inteligencia artificial está cambiando la creación de vídeo" autocomplete="off" required>
+            <small class="hint">Es lo único obligatorio. Si dejas el guion vacío, la IA lo escribirá a partir del tema.</small>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="video_language">Idioma del vídeo</label>
+              <select id="video_language" name="video_language">
+                <option value="">Automático (detectar)</option>
+                <option value="es-ES">Español (España)</option>
+                <option value="es-MX">Español (México / LatAm)</option>
+                <option value="en-US">Inglés (EE. UU.)</option>
+                <option value="en-GB">Inglés (Reino Unido)</option>
+                <option value="pt-BR">Portugués (Brasil)</option>
+                <option value="pt-PT">Portugués (Portugal)</option>
+                <option value="fr-FR">Francés</option>
+                <option value="de-DE">Alemán</option>
+                <option value="it-IT">Italiano</option>
+                <option value="ja-JP">Japonés</option>
+                <option value="ko-KR">Coreano</option>
+                <option value="zh-CN">Chino simplificado</option>
+                <option value="ar-SA">Árabe</option>
+                <option value="hi-IN">Hindi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="paragraph_number">Párrafos del guion</label>
+              <input id="paragraph_number" name="paragraph_number" type="number" min="1" max="10" step="1" value="1" inputmode="numeric">
+              <small class="hint">Más párrafos = vídeo más largo (1–10).</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="video_script">Guion <span class="optional">(opcional)</span></label>
+              <div class="label-actions">
+                <button id="generateScriptBtn" class="btn btn-ghost btn-sm" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                  <span>Generar guion con IA</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="video_script" name="video_script" rows="6" placeholder="Déjalo vacío para que la IA escriba el guion, o escribe aquí el tuyo."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="video_terms">Palabras clave del material <span class="optional">(opcional)</span></label>
+              <div class="label-actions">
+                <button id="generateTermsBtn" class="btn btn-ghost btn-sm" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+                  <span>Generar palabras clave</span>
+                </button>
+              </div>
+            </div>
+            <input id="video_terms" name="video_terms" type="text" placeholder="Ej.: inteligencia artificial, oficina, tecnología, personas" autocomplete="off">
+            <small class="hint">Sepáralas con comas. Si lo dejas vacío, el backend las deduce del guion.</small>
+          </div>
+
+          <details class="advanced">
+            <summary>Ajustes de IA</summary>
+            <div class="advanced-body">
+              <div class="field">
+                <label for="video_script_prompt">Instrucciones extra para el guion <span class="optional">(opcional)</span></label>
+                <textarea id="video_script_prompt" name="video_script_prompt" rows="2" maxlength="2000" placeholder="Ej.: tono cercano, gancho fuerte en la primera frase, sin tecnicismos."></textarea>
+              </div>
+              <div class="field">
+                <label for="custom_system_prompt">Prompt de sistema personalizado <span class="optional">(opcional)</span></label>
+                <textarea id="custom_system_prompt" name="custom_system_prompt" rows="2" maxlength="8000" placeholder="Solo si quieres reemplazar el prompt del sistema del LLM."></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">
+            <span class="step-num">2</span>
+            <h3>Voz, música y subtítulos</h3>
+          </div>
+
+          <div class="field">
+            <label for="voice_name">Voz (Edge TTS u otra compatible)</label>
+            <input id="voice_name" name="voice_name" type="text" list="voiceOptions" value="es-ES-ElviraNeural-Female" autocomplete="off" spellcheck="false">
+            <datalist id="voiceOptions">
+              <option value="es-ES-ElviraNeural-Female"></option>
+              <option value="es-ES-XimenaNeural-Female"></option>
+              <option value="es-ES-AlvaroNeural-Male"></option>
+              <option value="es-MX-DaliaNeural-Female"></option>
+              <option value="es-MX-JorgeNeural-Male"></option>
+              <option value="en-US-AriaNeural-Female"></option>
+              <option value="en-US-JennyNeural-Female"></option>
+              <option value="en-US-GuyNeural-Male"></option>
+              <option value="en-GB-SoniaNeural-Female"></option>
+              <option value="pt-BR-FranciscaNeural-Female"></option>
+              <option value="fr-FR-DeniseNeural-Female"></option>
+              <option value="de-DE-KatjaNeural-Female"></option>
+              <option value="it-IT-ElsaNeural-Female"></option>
+              <option value="ja-JP-NanamiNeural-Female"></option>
+              <option value="zh-CN-XiaoxiaoNeural-Female"></option>
+              <option value="ko-KR-SunHiNeural-Female"></option>
+            </datalist>
+            <small class="hint">Puedes escribir cualquier voz disponible en tu backend (p. ej. las de <code>docs/voice-list.txt</code>).</small>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="voice_rate">Velocidad de la voz <output id="voice_rate_out" for="voice_rate">1</output></label>
+              <input id="voice_rate" name="voice_rate" type="range" min="0.5" max="2" step="0.05" value="1" data-output="voice_rate_out">
+            </div>
+            <div class="field">
+              <label for="voice_volume">Volumen de la voz <output id="voice_volume_out" for="voice_volume">1</output></label>
+              <input id="voice_volume" name="voice_volume" type="range" min="0.2" max="2" step="0.1" value="1" data-output="voice_volume_out">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="bgm_type">Música de fondo</label>
+              <select id="bgm_type" name="bgm_type">
+                <option value="random">Aleatoria (biblioteca del backend)</option>
+                <option value="">Sin música</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bgm_volume">Volumen de la música <output id="bgm_volume_out" for="bgm_volume">0.2</output></label>
+              <input id="bgm_volume" name="bgm_volume" type="range" min="0" max="0.5" step="0.05" value="0.2" data-output="bgm_volume_out">
+            </div>
+          </div>
+
+          <div class="subtitle-block">
+            <label class="switch-row" for="subtitle_enabled">
+              <span class="switch-copy">
+                <strong>Subtítulos automáticos</strong>
+                <small>El backend transcribe la narración y quema los subtítulos en el vídeo.</small>
+              </span>
+              <span class="switch-wrap">
+                <input id="subtitle_enabled" name="subtitle_enabled" type="checkbox" class="switch" checked>
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <div id="subtitleSettings" class="subtitle-settings">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="subtitle_position">Posición</label>
+                  <select id="subtitle_position" name="subtitle_position">
+                    <option value="bottom">Abajo</option>
+                    <option value="top">Arriba</option>
+                    <option value="center">Centro</option>
+                    <option value="two_thirds_bottom">Dos tercios abajo</option>
+                    <option value="custom">Personalizada</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="subtitle_display_mode">Modo de aparición</label>
+                  <select id="subtitle_display_mode" name="subtitle_display_mode">
+                    <option value="sentence">Por frase</option>
+                    <option value="word_by_word">Palabra por palabra</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="font_name">Fuente</label>
+                  <select id="font_name" name="font_name">
+                    <option value="STHeitiMedium.ttc">STHeiti Medium (predeterminada)</option>
+                    <option value="STHeitiLight.ttc">STHeiti Light</option>
+                    <option value="MicrosoftYaHeiBold.ttc">Microsoft YaHei Bold</option>
+                    <option value="MicrosoftYaHeiNormal.ttc">Microsoft YaHei Normal</option>
+                    <option value="BeVietnamPro-Bold.ttf">Be Vietnam Pro Bold</option>
+                    <option value="BeVietnamPro-Medium.ttf">Be Vietnam Pro Medium</option>
+                    <option value="Charm-Bold.ttf">Charm Bold</option>
+                    <option value="Charm-Regular.ttf">Charm Regular</option>
+                    <option value="UTM Kabel KT.ttf">UTM Kabel KT</option>
+                    <option value="NotoSansDevanagari-Regular.ttf">Noto Sans Devanagari</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="subtitle_animation">Animación</label>
+                  <select id="subtitle_animation" name="subtitle_animation">
+                    <option value="none">Ninguna</option>
+                    <option value="pop_spring">Pop / resorte</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <div class="field">
+                  <label for="font_size">Tamaño</label>
+                  <input id="font_size" name="font_size" type="number" min="20" max="150" step="1" value="60" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="text_fore_color">Color texto</label>
+                  <input id="text_fore_color" name="text_fore_color" type="color" value="#FFFFFF">
+                </div>
+                <div class="field">
+                  <label for="stroke_color">Color borde</label>
+                  <input id="stroke_color" name="stroke_color" type="color" value="#000000">
+                </div>
+                <div class="field">
+                  <label for="stroke_width">Grosor borde</label>
+                  <input id="stroke_width" name="stroke_width" type="number" min="0" max="10" step="0.5" value="1.5" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">
+            <span class="step-num">3</span>
+            <h3>Formato, duración y material</h3>
+          </div>
+
+          <div class="field">
+            <span class="label-like" id="aspectLabel">Formato del vídeo</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="aspectLabel">
+              <label class="segment">
+                <input type="radio" name="video_aspect" value="9:16" checked>
+                <span class="segment-inner">
+                  <span class="ratio-shape ratio-vertical" aria-hidden="true"></span>
+                  <span class="segment-text"><strong>Vertical</strong><small>9:16 · Reels / TikTok / Shorts</small></span>
+                </span>
+              </label>
+              <label class="segment">
+                <input type="radio" name="video_aspect" value="16:9">
+                <span class="segment-inner">
+                  <span class="ratio-shape ratio-horizontal" aria-hidden="true"></span>
+                  <span class="segment-text"><strong>Horizontal</strong><small>16:9 · YouTube</small></span>
+                </span>
+              </label>
+              <label class="segment">
+                <input type="radio" name="video_aspect" value="1:1">
+                <span class="segment-inner">
+                  <span class="ratio-shape ratio-square" aria-hidden="true"></span>
+                  <span class="segment-text"><strong>Cuadrado</strong><small>1:1 · Feed</small></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="video_count">Cantidad de vídeos</label>
+              <input id="video_count" name="video_count" type="number" min="1" max="5" step="1" value="1" inputmode="numeric">
+              <small class="hint">La API admite hasta 5 por solicitud. Puedes lanzar tantas como quieras.</small>
+            </div>
+            <div class="field">
+              <label for="video_clip_duration">Duración de cada clip (s)</label>
+              <input id="video_clip_duration" name="video_clip_duration" type="number" min="1" max="15" step="1" value="5" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="video_source">Fuente del material</label>
+            <select id="video_source" name="video_source">
+              <optgroup label="Vídeo de stock">
+                <option value="pexels" selected>Pexels</option>
+                <option value="pixabay">Pixabay</option>
+                <option value="coverr">Coverr</option>
+                <option value="aigei">Aigei</option>
+              </optgroup>
+              <optgroup label="Generación con IA (vídeo o imagen)">
+                <option value="openai_image">OpenAI-compatible Image API</option>
+                <option value="wavespeed">WaveSpeed</option>
+                <option value="volcengine_seedance">Volcengine Ark · Seedance</option>
+                <option value="metaso_minimax">Metaso · MiniMax H3</option>
+                <option value="ofox">OfoxAI</option>
+                <option value="modelflare">Modelflare</option>
+                <option value="hiapi">HiAPI</option>
+                <option value="infistar">Infistar</option>
+                <option value="muapi">MuAPI</option>
+                <option value="useapi">useapi.net</option>
+                <option value="yir">Yir</option>
+                <option value="imagineart">ImagineArt</option>
+                <option value="loomloom">Shengsuan Cloud</option>
+                <option value="jalapeno">Jalapeno Cloud</option>
+              </optgroup>
+              <optgroup label="Archivos locales">
+                <option value="local">Archivos locales del backend</option>
+              </optgroup>
+            </select>
+            <small class="hint">El backend debe tener configuradas las claves del proveedor elegido. Los proveedores de IA suelen cobrar por uso; Pexels/Pixabay tienen planes gratuitos.</small>
+          </div>
+
+          <details class="advanced">
+            <summary>Ajustes avanzados de vídeo</summary>
+            <div class="advanced-body">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="video_concat_mode">Orden de los clips</label>
+                  <select id="video_concat_mode" name="video_concat_mode">
+                    <option value="random">Aleatorio</option>
+                    <option value="sequential">Secuencial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="video_transition_mode">Transición</label>
+                  <select id="video_transition_mode" name="video_transition_mode">
+                    <option value="">Ninguna</option>
+                    <option value="Shuffle">Shuffle</option>
+                    <option value="FadeIn">Fade In</option>
+                    <option value="FadeOut">Fade Out</option>
+                    <option value="SlideIn">Slide In</option>
+                    <option value="SlideOut">Slide Out</option>
+                    <option value="ZoomIn">Zoom In</option>
+                    <option value="ZoomOut">Zoom Out</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="video_clip_speed">Velocidad de los clips <output id="video_clip_speed_out" for="video_clip_speed">1</output></label>
+                  <input id="video_clip_speed" name="video_clip_speed" type="range" min="0.5" max="2" step="0.05" value="1" data-output="video_clip_speed_out">
+                </div>
+                <div class="field">
+                  <label for="image_motion">Movimiento de imágenes</label>
+                  <select id="image_motion" name="image_motion">
+                    <option value="zoom">Zoom suave</option>
+                    <option value="static">Estático</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="video_fit_mode">Ajuste al lienzo</label>
+                  <select id="video_fit_mode" name="video_fit_mode">
+                    <option value="cover">Cover (recortar y llenar)</option>
+                    <option value="contain">Contain (con bordes)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="custom_position">Posición vertical personalizada (%)</label>
+                  <input id="custom_position" name="custom_position" type="number" min="0" max="100" step="1" value="70" inputmode="numeric">
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="n_threads">Hilos de renderizado</label>
+                  <input id="n_threads" name="n_threads" type="number" min="1" max="16" step="1" value="2" inputmode="numeric">
+                </div>
+                <label class="checkbox-row inline-check" for="match_materials_to_script">
+                  <input id="match_materials_to_script" name="match_materials_to_script" type="checkbox">
+                  <span>Ordenar materiales según el guion (con IA)</span>
+                </label>
+              </div>
+
+              <div class="field">
+                <label for="video_music_prompt">Prompt para música generada por IA <span class="optional">(opcional)</span></label>
+                <textarea id="video_music_prompt" name="video_music_prompt" rows="2" maxlength="2000" placeholder="Solo se usa si el backend tiene configurado un proveedor de música por IA."></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="submit-row">
+          <button id="generateBtn" class="btn btn-primary btn-lg" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+            <span>Generar vídeo con IA</span>
+          </button>
+          <button id="fillExampleBtn" class="btn btn-ghost" type="button">Rellenar ejemplo</button>
+        </div>
+        <p class="form-footnote">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+          <span>Los vídeos se crean en tu backend. Este sitio de GitHub Pages no envía tus claves a ningún servidor propio ni almacena tu contenido.</span>
+        </p>
+      </form>
+    </div>
+
+    <aside class="column side-column">
+      <section id="activeTaskCard" class="card task-card">
+        <div class="card-head">
+          <h2>Tarea actual</h2>
+          <span id="taskStateBadge" class="state-badge hidden"></span>
+        </div>
+
+        <div id="taskEmpty" class="empty-state">
+          <div class="empty-icon" aria-hidden="true"><svg class="icon icon-xl"><use href="#i-film"></use></svg></div>
+          <p class="empty-title">Todavía no hay ninguna generación</p>
+          <p class="empty-text">Configura tu backend, escribe un tema y pulsa <strong>Generar vídeo con IA</strong>. Aquí verás el progreso, el guion y los vídeos terminados.</p>
+        </div>
+
+        <div id="taskBody" class="hidden">
+          <div class="task-top">
+            <p id="taskSubject" class="task-subject"></p>
+            <div class="task-id-row">
+              <span>ID:</span>
+              <code id="taskIdLabel"></code>
+              <button id="copyTaskIdBtn" class="icon-btn" type="button" title="Copiar ID de la tarea" aria-label="Copiar ID de la tarea">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="taskProgressWrap" class="progress-block">
+            <div class="progress-head">
+              <span id="taskStageLabel" class="progress-label">En cola…</span>
+              <span id="taskPercent" class="progress-percent">0%</span>
+            </div>
+            <div id="taskProgressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso de generación">
+              <div id="taskProgressBar" class="progress-bar"></div>
+            </div>
+            <ol id="taskSteps" class="steps"></ol>
+            <p id="taskPollNote" class="poll-note hidden"></p>
+          </div>
+
+          <div id="taskError" class="alert alert-error hidden" role="alert"></div>
+          <div id="taskWarnings" class="alert alert-warn hidden"></div>
+
+          <div id="taskVideos" class="video-list"></div>
+
+          <details id="taskScriptDetails" class="result-details hidden">
+            <summary>Ver guion generado</summary>
+            <pre id="taskScript"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-head">
+          <div>
+            <h2>Historial</h2>
+            <p class="card-subtitle">Tareas guardadas en tu backend</p>
+          </div>
+          <button id="refreshHistoryBtn" class="icon-btn" type="button" title="Actualizar historial" aria-label="Actualizar historial">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          </button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+        <div id="historyEmpty" class="empty-state small">
+          <p class="empty-text">No hay tareas todavía o el backend no está conectado.</p>
+        </div>
+        <button id="loadMoreBtn" class="btn btn-ghost btn-block hidden" type="button">Cargar más</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Basado en <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener noreferrer">MoneyPrinterTurbo</a>.
+      GitHub Pages aloja solo esta interfaz: la generación ocurre en el backend que configures.
+    </p>
+  </footer>
+
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <div>
+          <h2 id="settingsTitle">Conexión con el backend</h2>
+          <p class="card-subtitle">Configura la URL de tu API MoneyPrinterTurbo y, si usas protección, su API key.</p>
+        </div>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Cerrar conexión">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="settingsBaseUrl">URL del backend</label>
+          <input id="settingsBaseUrl" type="url" inputmode="url" placeholder="https://mi-backend.ejemplo.com" autocomplete="off" spellcheck="false">
+          <small class="hint">La API FastAPI de MoneyPrinterTurbo (<code>python main.py</code>). En local suele ser <code>http://127.0.0.1:8080</code>. Debe ser HTTPS si esta página se sirve por HTTPS (salvo localhost).</small>
+        </div>
+
+        <div class="field">
+          <label for="settingsApiKey">API key del backend <span class="optional">(opcional)</span></label>
+          <div class="password-row">
+            <input id="settingsApiKey" type="password" placeholder="Valor de app.api_key en config.toml" autocomplete="off" spellcheck="false">
+            <button id="toggleApiKeyBtn" class="btn btn-ghost btn-sm" type="button">Mostrar</button>
+          </div>
+          <small class="hint">Solo si configuraste <code>api_key</code> en el backend. Se envía en la cabecera <code>x-api-key</code> y se guarda únicamente en este navegador.</small>
+        </div>
+
+        <label class="checkbox-row" for="settingsRemember">
+          <input id="settingsRemember" type="checkbox" checked>
+          <span>Recordar la API key en este navegador (se guarda en <code>localStorage</code>)</span>
+        </label>
+
+        <div id="settingsTestResult" class="alert hidden" role="status"></div>
+
+        <div class="alert alert-info">
+          <strong>Origen de esta página:</strong> <code id="pageOrigin"></code><br>
+          Si el backend está en otro dominio, añade este origen exacto a la variable de entorno <code>CORS_ALLOWED_ORIGINS</code> del backend. Sin eso, el navegador bloqueará las peticiones.
+        </div>
+
+        <div class="modal-actions">
+          <button id="clearSettingsBtn" class="btn btn-ghost btn-danger-text" type="button">Borrar datos</button>
+          <span class="spacer"></span>
+          <button id="testConnectionBtn" class="btn btn-ghost" type="button">Probar conexión</button>
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">Guardar y conectar</button>
+        </div>
+
+        <details id="settingsGuide" class="guide">
+          <summary>¿Cómo levanto el backend y permito este origen?</summary>
+          <div class="guide-body">
+            <p class="guide-step"><strong>1.</strong> Descarga y arranca MoneyPrinterTurbo:</p>
+            <pre><code>git clone https://github.com/harry0703/MoneyPrinterTurbo.git
+cd MoneyPrinterTurbo
+cp config.example.toml config.toml
+# Edita config.toml: proveedor y clave del LLM + claves de material (p. ej. pexels_api_keys)
+docker compose up -d</code></pre>
+            <p class="guide-step"><strong>2.</strong> La API queda en <code>http://127.0.0.1:8080</code> (documentación interactiva en <code>/docs</code>). Para usarla desde Internet, publícala con HTTPS en un VPS, túnel o plataforma de tu elección y, si quieres, protege el acceso con <code>api_key</code> en <code>config.toml</code>.</p>
+            <p class="guide-step"><strong>3.</strong> Permite el origen de esta página. El backend rechaza orígenes de navegador desconocidos, así que arranca la API con:</p>
+            <pre><code>CORS_ALLOWED_ORIGINS=https://TU_USUARIO.github.io</code></pre>
+            <p class="guide-step">Si la URL de tu Pages es <code>https://usuario.github.io/repositorio/</code>, el origen sigue siendo <code>https://usuario.github.io</code>. Para varias direcciones, sepáralas con comas: <code>https://usuario.github.io,http://localhost:8000</code>. En Docker puedes añadir esa variable al servicio <code>api</code> de tu <code>docker-compose.yml</code> o a un <code>docker-compose.override.yml</code>.</p>
+            <p class="guide-step"><strong>Importante:</strong> las claves de los proveedores (LLM, Pexels, etc.) van siempre en el backend, nunca en esta página ni en <code>config.js</code>. Al autoalojarlo no hay cuotas de la aplicación; los límites o costes dependen solo de los proveedores que configures.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/form.js" defer></script>
+</body>
+</html>
